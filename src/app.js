@@ -3,6 +3,7 @@ import express from "express";
 import { env } from "./config/env.js";
 import { errorHandler, notFound } from "./middlewares/errorHandler.js";
 import donationRoutes from "./modules/donations/donation.routes.js";
+import donorRoutes from "./modules/donors/donor.routes.js";
 import userRoutes from "./modules/users/user.routes.js";
 
 const app = express();
@@ -16,6 +17,7 @@ app.get("/", (req, res) => {
 
 app.use("/users", userRoutes);
 app.use("/donations", donationRoutes);
+app.use("/donors", donorRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
