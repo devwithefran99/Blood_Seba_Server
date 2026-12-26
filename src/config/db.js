@@ -10,4 +10,5 @@ export const db = client.db(env.dbName);
 export const collections = {
   // Better Auth on the client app creates and owns this collection.
   users: db.collection("user"),
+  donations: db.collection("donations"),
 };
