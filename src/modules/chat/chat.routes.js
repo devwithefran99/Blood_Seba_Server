@@ -13,7 +13,7 @@ const chatBody = z.object({
     )
     .min(1, "Write a question")
     .max(12)
-    .refine((messages) => messages[0].role === "user" && messages.at(-1).role === "user", {
+    .refine((messages) => messages[0]?.role === "user" && messages.at(-1)?.role === "user", {
       message: "Write a question",
     }),
 });
