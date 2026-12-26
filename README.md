@@ -49,6 +49,10 @@ REST API for FatickChari Blood-Seba, a platform that connects people who need bl
 
 The client app must be running too, because the API checks tokens against its public keys. Run the tests with `npm test`.
 
+## Demo data
+
+`npm run seed` adds sample donors, requests and funds so every page has something to show. Running it again replaces the old samples. `npm run seed:clear` removes them. Both commands only touch documents marked `demo: true`, and demo accounts have no password, so nobody can log in with them.
+
 ## Structure
 
 ```
@@ -58,5 +62,6 @@ src/
   middlewares/   token check, role guards, error handler
   modules/       one folder per feature: routes and service
   utils/         shared helpers
+scripts/         demo data
 tests/           API tests
 ```
