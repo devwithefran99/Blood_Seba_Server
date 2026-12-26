@@ -14,10 +14,8 @@ const load = (canUse) => async (req, res, next) => {
 const isOwnerOrAdmin = (user, donation) =>
   user.role === ROLES.ADMIN || donation.requesterId === user.id;
 
-/** Edit and delete: the person who made the request, or an admin. */
 export const canManage = load(isOwnerOrAdmin);
 
-/** Status changes: the same people, plus volunteers. */
 export const canChangeStatus = load(
   (user, donation) => user.role === ROLES.VOLUNTEER || isOwnerOrAdmin(user, donation),
 );

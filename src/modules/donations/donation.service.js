@@ -24,7 +24,6 @@ const paginate = async (filter, { page, limit }, options) => {
   return { items: items.map(toDonation), total, page, pages: Math.ceil(total / limit) };
 };
 
-/** Pending requests for the public page. Contact details stay private. */
 export const listPending = (query) =>
   paginate({ status: PENDING }, query, {
     sort: { date: 1, time: 1, _id: 1 },
