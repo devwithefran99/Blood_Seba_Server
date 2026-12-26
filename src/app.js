@@ -2,6 +2,7 @@ import cors from "cors";
 import express from "express";
 import { env } from "./config/env.js";
 import { errorHandler, notFound } from "./middlewares/errorHandler.js";
+import userRoutes from "./modules/users/user.routes.js";
 
 const app = express();
 
@@ -11,6 +12,8 @@ app.use(express.json());
 app.get("/", (req, res) => {
   res.json({ message: "FatickChari Blood-Seba API is running" });
 });
+
+app.use("/users", userRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
